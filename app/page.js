@@ -54,4 +54,77 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <h2 className="h2" style={{ textAlign: 'center' }}>I nostri servizi</h2>
-          <div className="grid" style={{ display: 'grid', gr
+          <div className="grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(1,minmax(0,1fr))', gap: '1.5rem' }}>
+            {[
+              {
+                title: 'Piani pensione internazionali',
+                href: '/servizi/piani-pensione-internazionali',
+                img: 'https://source.unsplash.com/800x500/?retirement,expat',
+                desc: 'Costruisci la tua pensione anche vivendo all’estero, con soluzioni sicure e flessibili e benefici fiscali tipici delle strutture offshore.'
+              },
+              {
+                title: 'Investimenti Lump Sum',
+                href: '/servizi/investimenti-lump-sum',
+                img: 'https://source.unsplash.com/800x500/?investment,finance',
+                desc: 'Investi liquidità importanti in account gestiti attivamente con strategie diversificate e orientate alla crescita.'
+              },
+              {
+                title: 'Piani di risparmio offshore',
+                href: '/servizi/piani-di-risparmio-offshore',
+                img: 'https://source.unsplash.com/800x500/?savings,family',
+                desc: 'Strumenti pensati per accumulare capitale nel tempo, ideali per famiglie expat italiane.'
+              }
+            ].map((s, i) => (
+              <div key={i} className="card animate-fadeInUp" style={{ overflow: 'hidden' }}>
+                <div className="relative" style={{ height: '12rem', width: '100%', position: 'relative' }}>
+                  <Image src={s.img} alt={s.title} fill className="object-cover" />
+                </div>
+                <div style={{ padding: '1.5rem' }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '.5rem' }}>{s.title}</h3>
+                  <p style={{ color: '#475569', marginBottom: '1rem' }}>{s.desc}</p>
+                  <Link href={s.href} style={{ color: '#1d4ed8', fontWeight: 600 }}>Scopri di più →</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#f3f4f6' }}>
+        <div className="container">
+          <h2 className="h2" style={{ textAlign: 'center' }}>Guide e Approfondimenti</h2>
+          <div className="grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(1,minmax(0,1fr))', gap: '1.5rem' }}>
+            {[
+              { title: 'Come un italiano a Dubai può costruire la sua pensione internazionale', img: 'https://source.unsplash.com/800x500/?dubai,skyline' },
+              { title: 'I vantaggi fiscali degli investimenti offshore per chi vive all’estero', img: 'https://source.unsplash.com/800x500/?offshore,taxes' },
+              { title: 'Qual è il piano di risparmio più adatto a una famiglia expat', img: 'https://source.unsplash.com/800x500/?family,finance' }
+            ].map((b, i) => (
+              <div key={i} className="card animate-fadeInUp" style={{ overflow: 'hidden' }}>
+                <div className="relative" style={{ height: '10rem', width: '100%', position: 'relative' }}>
+                  <Image src={b.img} alt={b.title} fill className="object-cover" />
+                </div>
+                <div style={{ padding: '1.5rem' }}>
+                  <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '.5rem' }}>{b.title}</h3>
+                  <a style={{ color: '#1d4ed8', fontWeight: 600 }} href="#">Leggi di più →</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="section"
+        style={{ color: '#fff', background: 'linear-gradient(90deg,#0b3a86,#1e62d0)' }}
+      >
+        <div className="container" style={{ textAlign: 'center' }}>
+          <h2 className="h2" style={{ marginBottom: '1rem' }}>Scopri il piano più adatto a te</h2>
+          <p style={{ maxWidth: '40rem', margin: '0 auto 2rem', opacity: 0.95 }}>
+            Contattaci per una consulenza personalizzata e costruisci oggi il tuo futuro finanziario all’estero.
+          </p>
+          <Link className="btn-primary" href="/contatti">Contattaci</Link>
+        </div>
+      </section>
+    </>
+  );
+}
